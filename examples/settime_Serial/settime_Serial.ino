@@ -22,6 +22,8 @@
 	new date and time in the same format and try again without
 	needing to reboot. 
 
+  Tested with Arduino Uno, Adafruit Feather m0 (SAMD21)
+
 */
 
 #include <Wire.h>
@@ -82,8 +84,8 @@ void loop() {
 		millisVal = millis(); // update millisVal
 		currTime = rtc.now(); // read current time from the rtc
 		Serial.print(F("RTC time: "));
-		char buf[20]; // create a character array to hold the time as a string
-		Serial.println(currTime.toString(buf,21)); // print the time as a string
+		char buf[] = "YYYY-MM-DD hh:mm:ss"; // create a character array to hold the time as a string
+		Serial.println(currTime.toString(buf)); // print the time as a string
 	}
 	// When the user has entered a date and time value in the serial 
 	// monitor and hit enter, the following section will execute.
